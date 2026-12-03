@@ -93,6 +93,9 @@ public class BigramModel {
             while (scanner.hasNext()) {
                 String word = scanner.next();
                 word = normalizeWord(word);
+                if (word == null) {
+                    continue;
+                }
                 if (count >= MAX_VOCABULARY_SIZE) {
                     break;
                 }
@@ -112,10 +115,7 @@ public class BigramModel {
                 ans[i] = vocab[i];
             }
             return ans;
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
         }
-        return null;
     }
 
     /*
@@ -147,11 +147,8 @@ public class BigramModel {
                 }
 
             }
-
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            return counts;
         }
-        return counts;
 
     }
 
@@ -196,8 +193,6 @@ public class BigramModel {
                 String[] splited = line.split(",");
                 vocabulary[Integer.parseInt(splited[0], 10)] = splited[1];
             }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
         }
         mVocabulary = vocabulary;
         File secFile = new File(fileName + COUNTS_FILE_SUFFIX);
@@ -210,8 +205,6 @@ public class BigramModel {
                 counts[Integer.parseInt(splited1[0], 10)][Integer.parseInt(splited2[0], 10)] = Integer
                         .parseInt(splited2[1], 10);
             }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
         }
         mBigramCounts = counts;
     }
