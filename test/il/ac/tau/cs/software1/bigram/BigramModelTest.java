@@ -25,18 +25,17 @@ class BigramModelTest {
 
     private static final String ALL_YOU_NEED = "resources/bigram/all_you_need.txt";
 
-    private static final String[] VOCABULARY = {"love", "all", "you", "need", "is"};
+    private static final String[] VOCABULARY = { "love", "all", "you", "need", "is" };
     private static final int[][] COUNTS = {
-            {3, 1, 0, 0, 1},
-            {0, 0, 3, 0, 0},
-            {0, 0, 0, 3, 0},
-            {0, 0, 0, 0, 2},
-            {2, 1, 0, 0, 0},
+            { 3, 1, 0, 0, 1 },
+            { 0, 0, 3, 0, 0 },
+            { 0, 0, 0, 3, 0 },
+            { 0, 0, 0, 0, 2 },
+            { 2, 1, 0, 0, 0 },
     };
-    private static final List<String> VOC_FILE_LINES =
-            List.of("5 words", "0,love", "1,all", "2,you", "3,need", "4,is");
-    private static final List<String> COUNTS_FILE_LINES =
-            List.of("0,0:3", "0,1:1", "0,4:1", "1,2:3", "2,3:3", "3,4:2", "4,0:2", "4,1:1");
+    private static final List<String> VOC_FILE_LINES = List.of("5 words", "0,love", "1,all", "2,you", "3,need", "4,is");
+    private static final List<String> COUNTS_FILE_LINES = List.of("0,0:3", "0,1:1", "0,4:1", "1,2:3", "2,3:3", "3,4:2",
+            "4,0:2", "4,1:1");
 
     // The directory is created before each test, and deleted after it
     @TempDir
@@ -57,7 +56,7 @@ class BigramModelTest {
 
         BigramModel model = new BigramModel();
         assertArrayEquals(
-                new String[]{"in", "some_num", "java's", "cats", "ate", "fish"},
+                new String[] { "in", "some_num", "java's", "cats", "ate", "fish" },
                 model.buildVocabularyIndex(file.toString()));
     }
 
