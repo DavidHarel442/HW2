@@ -187,13 +187,13 @@ public class BigramModel {
         try (Scanner scanner = new Scanner(file)) {
             if (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                String[] splited = line.split(",");
+                String[] splited = line.split(" ");
                 vocabulary = new String[Integer.parseInt(splited[0], 10)];
 
             }
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                String[] splited = line.split(" ");
+                String[] splited = line.split(",");
                 vocabulary[Integer.parseInt(splited[0], 10)] = splited[1];
             }
         } catch (FileNotFoundException e) {
