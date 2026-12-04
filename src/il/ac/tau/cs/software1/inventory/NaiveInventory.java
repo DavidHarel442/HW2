@@ -31,7 +31,7 @@ public class NaiveInventory implements Inventory {
 	@Override
 	public float getTotalWeight() {
 		float sum = 0;
-		for (int i = 0; i < arr.length; i++) {
+		for (int i = 0; i < countStored; i++) {
 			float currWeight = arr[i].getWeight();
 			sum += currWeight;
 		}
