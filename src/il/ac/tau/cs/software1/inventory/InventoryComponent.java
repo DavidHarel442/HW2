@@ -1,5 +1,7 @@
 package il.ac.tau.cs.software1.inventory;
 
+import java.util.IntSummaryStatistics;
+
 import il.ac.tau.cs.software1.components.IComponent;
 import il.ac.tau.cs.software1.math.Vector2;
 
@@ -8,31 +10,31 @@ import il.ac.tau.cs.software1.math.Vector2;
  */
 public class InventoryComponent implements IComponent {
 
-	// Collected objects are not destroyed. They are moved here, far outside of the screen.
+	// Collected objects are not destroyed. They are moved here, far outside of the
+	// screen.
 	private static final Vector2 INVENTORY_POSITION = new Vector2(-100.0f, -100.0f);
 
 	private static final float INITIAL_MAX_WEIGHT = 10.0f;
 
 	// TODO: add the fields:
-	//       - an Inventory, initialized to a new NaiveInventory
-	//       - a float maxWeight, initialized to INITIAL_MAX_WEIGHT
+	// - an Inventory, initialized to a new NaiveInventory
+	// - a float maxWeight, initialized to INITIAL_MAX_WEIGHT
+	private Inventory inv = new NaiveInventory();
+	private float maxWeight = INITIAL_MAX_WEIGHT;
 
 	public Inventory getInventory() {
-		// TODO: implement
-		return null;
+		return inv;
 	}
 
 	public Vector2 getInventoryPosition() {
-		// TODO: implement (return the constant)
-		return null;
+		return INVENTORY_POSITION;
 	}
 
 	public float getMaxWeight() {
-		// TODO: implement
-		return 0.f;
+		return maxWeight;
 	}
 
 	public void setMaxWeight(float maxWeight) {
-		// TODO: implement
+		this.maxWeight = maxWeight;
 	}
 }
